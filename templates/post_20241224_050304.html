@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="icon" href="../../../static/assets/images/favicon/icon.png">
+        <title>{{title}}</title>
+        <link rel="stylesheet" href='../../../static/assets/css/style.css'>
+        <script src="../../../static//assets//scripts/index.js"></script>
+    </head>
+
+    <div class="header" align="right">
+        <div class="dropdown" style="float: left;">
+            <div style="margin-bottom: 18px; cursor: pointer;" onclick="menu_button_clicked()" id="menu_init">
+                <hr class="menu_line" id="menu1">
+                <hr class="menu_line" id="menu2">
+                <hr class="menu_line" id="menu3">
+            </div>
+            <div class="drop_content">
+                <a href="/login">LOGIN</a><br><br>
+                <a href="/signup">SIGN UP</a><br><br>
+                <a target="_blank" href="https://www.youtube.com/codewithme">YOUTUBE</a><br><br>
+                <a target="_blank" href="https://www.instagram.com/bhaveshbansiwal">INSTAGRAM</a><br><br>
+                <a href="bansiwalbhavesh@gmail.com">E-MAIL</a><br><br>
+                <a style="cursor: pointer;" onclick="location.href='/contact'">CONTACT</a><br><br>
+                <a href="/logout">LOGOUT</a><br><br>
+            </div>
+        </div>
+        <button onclick="location.href='/'" title="Home" id="home_button"
+        >Home</button>
+        <button onclick="location.href='/contact'" title="Contact Me">Contact</button>
+        <button onclick="location.href='/python'" title="Python Tutorials">Python</button>
+        <button onclick="location.href='/html'" title="HTML Tutorials">HTML</button>
+        <button onclick="location.href='/gui'" title="GUI">GUI</button>
+        <button onclick="location.href='/about'" title="About Us" style="margin-right: 10px;">About Me</button>
+        <br><br>
+    </div>
+
+    <body>
+        <br><br><br>
+        <!-- <div>
+            I will Place an Cover Image Here if Necessary >
+        </div> -->
+    
+        {{content}}
+
+    </body>
+    <div class="footer">
+        Copyright &#169; 2021-2022 Codewithme.infinityfreeapp.com
+    </div>
+
+</html>

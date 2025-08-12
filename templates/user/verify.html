@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="icon" href="/static/assets/images/favicon/icon.png">
+        <title>OTP - Verification</title>
+        <style>
+            h1 {
+                text-align: center;
+                font-size: 50px;
+                font-family: "consolas";
+            }
+            #contact_form_submit_button {
+                padding: 10px 20px;
+                font-family: 'consolas';
+                font-size: 22px;
+                border-radius: 0px;
+                background-color: rgb(255, 48, 48);
+                color: white;
+                cursor: pointer;
+                border: none;
+            }
+            #contact_form_submit_button:hover {
+                animation: zoomin 1s forwards;
+            }
+            @keyframes zoomin {
+                from {
+                    padding-left: 20px;
+                    background-color: rgb(255, 48, 48);
+                }
+                to {
+                    padding-left: 80px;
+                    border-radius:0px 20px 20px 0px;
+                    background-color: rgb(77, 77, 77);
+                }
+            }
+            .contact_form {
+                font-family: 'consolas';
+                font-size: 20px;
+                border-radius: 0px;
+                display: inline;
+                width: 100%;
+                margin-bottom: 10px;
+                border: 1px solid black;
+                padding: 5px;
+            }
+
+            label.contact {
+                font-size: 22px;
+                font-family: 'consolas';
+            }
+
+        </style>
+    </head>
+
+    <body style="margin: 0; padding: 0;">
+        <div style="background-color: rgb(136, 255, 88); display: block; font-weight: 700; text-align: center; font-family: 'consolas'; font-size: 20px;" id="otp-sent-banner">
+            {% for code in otp_message %}
+                {{ code }}
+            {% endfor %}
+        </div>
+        <div style="background-color: rgb(255, 77, 77); display: block; font-weight: 700; text-align: center; font-family: 'consolas'; font-size: 20px;" id="incorrect-otp-banner">
+            {% for code in incorrect_otp %}
+                {{ code }}
+            {% endfor %}
+        </div>
+        <br><br>
+        <div class="content" style="margin: 2% 30%;">
+            <h1>Verification - OTP</h1>
+            <br><br>
+            <form action="{{ url_for('verify') }}" method="post">
+                <div style="padding: 0px 40px 40px 40px;">
+                    <label class="contact" for="email">OTP : </label>
+                    <input class="contact_form"maxlength="80" name="otp" type="text">
+                    <button id="contact_form_submit_button" type="submit">Verify</button>
+                </div>
+            </form>
+        </div>
+    </body>
+
+</html>

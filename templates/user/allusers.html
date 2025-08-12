@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="icon" href="/static/assets/images/favicon/icon.png">
+        <title>All Users Login Info</title>
+        <link rel="stylesheet" href='/static/assets/css/style.css'>
+        <script src="/static/assets/scripts/index.js"></script>
+    </head>
+
+    <div class="header" align="right">
+        <div class="dropdown" style="float: left;">
+            <div style="margin-bottom: 18px; cursor: pointer;" onclick="menu_button_clicked()" id="menu_init">
+                <hr class="menu_line" id="menu1">
+                <hr class="menu_line" id="menu2">
+                <hr class="menu_line" id="menu3">
+            </div>
+            <div class="drop_content">
+                <a href="/login">LOGIN</a><br><br>
+                <a href="/signup">SIGN UP</a><br><br>
+                <a target="_blank" href="https://www.youtube.com/codewithme">YOUTUBE</a><br><br>
+                <a target="_blank" href="https://www.instagram.com/bhaveshbansiwal">INSTAGRAM</a><br><br>
+                <a href="bansiwalbhavesh@gmail.com">E-MAIL</a><br><br>
+                <a style="cursor: pointer;" onclick="location.href='/contact'">CONTACT</a><br><br>
+                <a href="/logout">LOGOUT</a><br><br>
+            </div>
+        </div>
+        <button onclick="location.href='/'" title="Home" id="home_button"
+        >Home</button>
+        <button onclick="location.href='/contact'" title="Contact Me">Contact</button>
+        <button onclick="location.href='/python'" title="Python Tutorials">Python</button>
+        <button onclick="location.href='/html'" title="HTML Tutorials">HTML</button>
+        <button onclick="location.href='/gui'" title="GUI">GUI</button>
+        <button onclick="location.href='/about'" title="About Us" style="margin-right: 10px;">About Me</button>
+        <br><br>
+    </div>
+
+
+    <body onload="loaded_()">
+        <div class="content">
+            <br>
+            <h1>All Users Sign Up Info</h1>
+            <style>
+
+                table {
+                    font-family: arial, sans-serif;
+                    border-collapse: collapse;
+                    width: 100%
+                }
+
+                td, th {
+                    border: 1px solid #686868;
+                    text-align: center;
+                    padding: 5px;
+                }
+            </style>
+            <div id="all-users-data-table">
+                <table>
+                    <tr>
+                        <th >Full Name</th>
+                        <th>E-Mail</th>
+                        <th>Password</th>
+                    </tr>
+                    {% for user in allusers %}
+                    <tr>
+                        <td>{{ user.full_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.password }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <!-- <div>
+                <a type="submit" onclick='document.querySelector("#all-users-data-table").style.cssText = "display:block;"' style="border-radius: 20px; background-color: red; color: bisque; font-size: 25px; font-family: 'consolas'; padding: 10px; text-decoration: none; text-align: center;">Show Data</a>
+            </div> -->
+        </div>
+    </body>
+
+</html>
